@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,14 +14,22 @@ export default function SupplierDashboard() {
   const store = useStore();
   const [sid, setSid] = useState(SUPPLIERS[0].id);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  // Blocks a repeat click on the same order and farm before the next render.
+  const clicked = useRef(new Set<string>());
+  useEffect(() => {
+    clicked.current.clear();
+  });
   const supplier = SUPPLIERS.find((s) => s.id === sid)!;
   const products = PRODUCTS.filter((p) => p.supplierId === sid);
   const incoming = store.orders.filter((o) => sid in o.farms)
     .map((o) => ({ order: o, a: o.allocations.find((a) => a.supplierId === sid) }));
   const act = (orderId: string, fn: typeof store.acceptFarm) => {
+    const key = orderId + sid;
+    if (clicked.current.has(key)) return;
+    clicked.current.add(key);
     // Call fn outside the updater. StrictMode runs updaters twice.
     const err = fn(orderId, sid);
-    setErrors((e) => ({ ...e, [orderId + sid]: err }));
+    setErrors((e) => ({ ...e, [key]: err }));
   };
 
   return (
