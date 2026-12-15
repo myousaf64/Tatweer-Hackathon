@@ -53,3 +53,12 @@ decision now breaks.
 **Decision:** One config-only PR with 6 files.
 **Because:** Splitting config files gives no review benefit.
 **Instead of:** Two PRs.
+
+## 2026-12-15 - Gate exceptions in Phase 0
+
+**Context:** The merge rule needs CI green, review APPROVE and validator-code PASS on the same SHA. Reviews are limited to 2 rounds.
+**Decision:**
+- PR #13 (321 lines) was accepted above the 200-line cap, because 177 of those lines are tests.
+- When validator-code found a bug after review round 2, the fix commit got one scoped reviewer check of only that diff, not a new round. This happened on PR #16 (twice) and PR #17.
+**Because:** The rules say to cut features, never tests. Every merged SHA still had all three gates.
+**Instead of:** Splitting the tests out, or merging without a review of the fix.
