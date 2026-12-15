@@ -19,7 +19,9 @@ export default function BuyerDashboard() {
   const router = useRouter();
   const [buyerId, setBuyerId] = useState(BUYERS[0].id);
   const [product, setProduct] = useState("Khalas dates");
-  const [qty, setQty] = useState(10);
+  // Keep the raw text so a lone "-" or "" stays in the field. NaN counts as 0.
+  const [qtyText, setQtyText] = useState("10");
+  const qty = Number(qtyText) || 0;
   const [error, setError] = useState("");
 
   const offers = store.offers(product);
@@ -54,7 +56,7 @@ export default function BuyerDashboard() {
             </label>
             <label className="block space-y-1">
               <span>Quantity per week ({unit})</span>
-              <Input type="number" min={0.1} step={0.1} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
+              <Input type="number" min={0.1} step={0.1} value={qtyText} onChange={(e) => setQtyText(e.target.value)} />
             </label>
             {!valid && <p role="alert" className="text-red-700">Quantity must be more than 0.</p>}
             <Button disabled={!valid} onClick={() => {
@@ -119,8 +121,8 @@ export default function BuyerDashboard() {
                   <TableCell className="text-right">{o.qty} {o.unit}</TableCell>
                   <TableCell className="text-right">{o.allocations.length}</TableCell>
                   <TableCell>
-                    {o.status === "Cancelled" ? <Badge variant="outline">Cancelled</Badge>
-                      : <Badge variant={o.shortfall > 0 ? "destructive" : "secondary"}>{o.shortfall > 0 ? "Short" : o.status}</Badge>}
+                    <Badge variant={o.status === "Cancelled" ? "outline" : "secondary"}>{o.status}</Badge>{" "}
+                    {o.status === "Placed" && o.shortfall > 0 && <Badge variant="destructive">Short</Badge>}
                   </TableCell>
                 </TableRow>
               ))}
