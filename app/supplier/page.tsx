@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { MapPin } from "lucide-react";
+import { PalmMark } from "@/components/brand";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PRODUCTS, SUPPLIERS } from "@/lib/data";
@@ -33,16 +35,20 @@ export default function SupplierDashboard() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold">Supplier dashboard</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            {supplier.type} - {supplier.location} - reliability {Math.round(supplier.reliability * 100)}%
-            <VerifyBadge v={supplier.verification} />
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
+      <div className="rise flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-palm-soft p-6 sm:p-8">
+        <div className="flex items-center gap-4">
+          <PalmMark className="size-14" />
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase" style={{ color: "var(--dusk-ink)" }}>Farm view</p>
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{supplier.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <MapPin aria-hidden className="size-3.5" /> {supplier.location} · {supplier.type} · {Math.round(supplier.reliability * 100)}% on time
+              <VerifyBadge v={supplier.verification} />
+            </div>
           </div>
         </div>
-        <select className="h-8 rounded-lg border bg-white px-2 text-sm" value={sid} onChange={(e) => setSid(e.target.value)}>
+        <select aria-label="Farm" className="h-10 rounded-lg border border-input bg-card px-3 text-sm" value={sid} onChange={(e) => setSid(e.target.value)}>
           {SUPPLIERS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </div>
@@ -56,9 +62,9 @@ export default function SupplierDashboard() {
           const bars = [...p.history, next];
           const max = Math.max(...bars, cap);
           return (
-            <Card key={p.id}>
+            <Card key={p.id} className="rounded-2xl">
               <CardHeader>
-                <CardTitle>{p.name}</CardTitle>
+                <CardTitle className="font-display text-xl">{p.name}</CardTitle>
                 <CardDescription>AED {p.price} / {p.unit} - committed {committed} {p.unit} this week</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
@@ -72,7 +78,7 @@ export default function SupplierDashboard() {
                   <div className="flex h-24 items-end gap-1">
                     {bars.map((v, i) => (
                       <div key={i} title={`${v} ${p.unit}`}
-                        className={`flex-1 rounded-t ${i === bars.length - 1 ? "bg-amber-300 outline-1 outline-dashed outline-amber-600" : "bg-stone-400"}`}
+                        className={`flex-1 rounded-t ${i === bars.length - 1 ? "bg-dusk/70 outline-1 outline-dashed outline-dusk" : "bg-primary/60"}`}
                         style={{ height: `${(v / max) * 100}%` }} />
                     ))}
                   </div>
@@ -81,12 +87,12 @@ export default function SupplierDashboard() {
                   </div>
                 </div>
                 {next < committed && (
-                  <p className="rounded bg-red-50 p-2 text-red-700">
+                  <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-destructive">
                     Shortage risk: forecast {next} {p.unit} is below committed {committed} {p.unit}.
                   </p>
                 )}
                 {next < cap * 0.9 && next >= committed && (
-                  <p className="rounded bg-amber-50 p-2 text-amber-800">
+                  <p className="rounded-lg bg-accent p-3 text-accent-foreground">
                     Forecast {next} {p.unit} is below listed capacity {cap} {p.unit}. Consider a lower capacity.
                   </p>
                 )}
@@ -96,9 +102,9 @@ export default function SupplierDashboard() {
         })}
       </div>
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader>
-          <CardTitle>Incoming allocations</CardTitle>
+          <CardTitle className="font-display text-xl">Shares waiting for you</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           {incoming.length === 0 && <p className="text-muted-foreground">No orders allocated to this supplier.</p>}
@@ -106,19 +112,19 @@ export default function SupplierDashboard() {
             const farm = order.farms[sid];
             const err = errors[order.id + sid];
             return (
-              <div key={order.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-                <Link href={`/order?id=${order.id}`} className="font-medium text-amber-700 hover:underline">{order.id}</Link>
+              <div key={order.id} className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 ${farm === "Pending" && order.status === "Placed" ? "border-dusk/60 bg-[oklch(0.97_0.025_60)]" : "border-border"}`}>
+                <Link href={`/order?id=${order.id}`} className="font-medium text-primary hover:underline">{order.id}</Link>
                 <span>{buyerName(order.buyerId)}</span>
                 <span>{a ? `${a.qty} ${order.unit} - AED ${Math.round(a.qty * a.price * 100) / 100}` : `0 ${order.unit}`}</span>
                 <span className="text-muted-foreground">{order.status}</span>
                 <Badge variant="outline">{farm}</Badge>
                 {farm === "Pending" && order.status === "Placed" && (
                   <span className="flex gap-2">
-                    <Button size="sm" onClick={() => act(order.id, store.acceptFarm)}>Accept</Button>
-                    <Button size="sm" variant="outline" onClick={() => act(order.id, store.declineFarm)}>Decline</Button>
+                    <Button size="sm" className="rounded-full" onClick={() => act(order.id, store.acceptFarm)}>Accept</Button>
+                    <Button size="sm" variant="outline" className="rounded-full" onClick={() => act(order.id, store.declineFarm)}>Decline</Button>
                   </span>
                 )}
-                {err && <p role="alert" className="w-full text-red-700">{err}</p>}
+                {err && <p role="alert" className="w-full text-destructive">{err}</p>}
               </div>
             );
           })}

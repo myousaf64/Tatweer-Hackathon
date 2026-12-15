@@ -76,3 +76,10 @@ decision now breaks.
 **Decision:** The team lead made the landing page first priority. The gate ran in parallel and said NARROW (docs/IDEA-GATE.md). The design direction stop was skipped. Direction: Al Dhafra sand, date brown, palm green, dusk orange.
 **Because:** Team lead instruction: execution first.
 **Instead of:** Waiting for a design direction GO.
+
+## 2026-12-15 - Lean mode for the UI polish
+
+**Context:** The team lead found the agent pipeline too slow and token-heavy, and the UI too plain.
+**Decision:** The orchestrator writes the UI code directly in the main checkout, so localhost:3000 shows changes live. Gates: lint, test, build, CI and a Chrome check. No reviewer or validator agents for this work. PR #28 is folded into feat/ui-polish.
+**Because:** Team lead instruction, 2026-12-15.
+**Instead of:** Implementer, reviewer and validator agents on every PR.
