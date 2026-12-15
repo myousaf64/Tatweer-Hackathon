@@ -66,7 +66,7 @@
   --accent: oklch(0.93 0.045 60);
   --accent-foreground: oklch(0.29 0.045 50);
   --dusk: oklch(0.66 0.16 45);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.48 0.2 27.325);
   --border: oklch(0.88 0.03 75);
   --input: oklch(0.88 0.03 75);
   --ring: oklch(0.6 0.09 150);
@@ -138,12 +138,13 @@
 .stream { stroke-dasharray: 1; animation: draw 500ms ease-out both; }
 .flow { stroke-dasharray: 0.03 0.05; animation: flow 1.2s linear infinite; }
 .landing:not([data-on]) .flow { animation-play-state: paused; }
-.step { transition: opacity 200ms ease-out, transform 200ms ease-out; }
-.steps-line { transform-origin: left; transition: transform 250ms ease-out; }
-/* Hidden start state only after JS adds .js-reveal, so steps show without JS. */
-.js-reveal:not([data-on]) .step { opacity: 0; transform: translateY(0.5rem); }
-.js-reveal:not([data-on]) .steps-line { transform: scaleX(0); }
+/* Hidden start state only after JS adds .js-reveal, so steps show without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .step { transition: opacity 200ms ease-out, transform 200ms ease-out; }
+  .steps-line { transform-origin: left; transition: transform 250ms ease-out; }
+  .js-reveal:not([data-on]) .step { opacity: 0; transform: translateY(0.5rem); }
+  .js-reveal:not([data-on]) .steps-line { transform: scaleX(0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .landing *, .steps * { animation: none !important; transition: none !important; }
-  .js-reveal .step, .js-reveal .steps-line { opacity: 1; transform: none; }
+  .landing * { animation: none !important; transition: none !important; }
 }

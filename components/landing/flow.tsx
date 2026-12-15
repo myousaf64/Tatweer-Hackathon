@@ -62,7 +62,7 @@ export function Flow() {
         <text x={18} y={Y0 + 13} fontSize={11} fill="var(--primary-foreground)">{DEMAND} kg Khalas</text>
       </svg>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" aria-pressed={dropped} onClick={() => setDropped((v) => !v)}>
+        <Button variant="outline" onClick={() => setDropped((v) => !v)}>
           {dropped ? <RotateCcw aria-hidden /> : <Unplug aria-hidden />} {dropped ? "Reset" : "Farm B drops out"}
         </Button>
       </div>
