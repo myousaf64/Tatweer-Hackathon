@@ -21,7 +21,7 @@ export default function OrderPage() {
     );
   }
 
-  const step = STATUSES.indexOf(order.status);
+  const step = STATUSES.indexOf(order.status as (typeof STATUSES)[number]);
   const done = order.status === "Delivered";
   const free = store.offers(order.product).filter((o) => !order.failed.includes(o.supplier.id));
   const supply = free.reduce((s, o) => s + o.available, 0) + order.qty - order.shortfall;
