@@ -56,7 +56,7 @@ export default function BuyerDashboard() {
               <span>Quantity per week ({unit})</span>
               <Input type="number" min={0.1} step={0.1} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
             </label>
-            {!valid && <p className="text-red-700">Quantity must be more than 0.</p>}
+            {!valid && <p role="alert" className="text-red-700">Quantity must be more than 0.</p>}
             <Button disabled={!valid} onClick={() => {
               const r = store.createOrder(buyerId, product, qty);
               setError(r.error ?? "");
@@ -64,7 +64,7 @@ export default function BuyerDashboard() {
             }}>
               Place order
             </Button>
-            {error && <p className="text-red-700">{error}</p>}
+            {error && <p role="alert" className="text-red-700">{error}</p>}
           </CardContent>
         </Card>
 

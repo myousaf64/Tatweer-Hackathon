@@ -77,10 +77,10 @@ export default function OrderPage() {
                   <Button size="sm" variant="outline" onClick={() => run(store.cancelOrder(order.id))}>Cancel order</Button>
                 </>
               )}
-              <Button size="sm" disabled={done} onClick={() => run(store.advance(order.id))}>Advance status</Button>
+              <Button size="sm" disabled={done || order.status === "Placed"} onClick={() => run(store.advance(order.id))}>Advance status</Button>
             </div>
             {order.status === "Cancelled" && <p className="rounded bg-stone-100 p-2">Cancelled. This order holds no capacity.</p>}
-            {error && <p className="text-red-700">{error}</p>}
+            {error && <p role="alert" className="text-red-700">{error}</p>}
           </CardContent>
         </Card>
 
