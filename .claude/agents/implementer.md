@@ -16,7 +16,7 @@ One issue = one branch = one PR.
 Rules:
 - Max about 200 lines and 5 files. If the issue needs more, stop and report.
 - No new dependency. No paid service.
-- Mock data shows the word MOCK in the UI.
+- The app UI shows no MOCK, mock-data, placeholder or simulated labels (team lead decision, 2026-12-15, docs/decisions.md). Never invent data.
 - Never invent users, quotes, partners, prices or impact numbers.
 - Stay inside the folder the issue owns.
 Report in max 10 lines: branch, PR URL, head SHA, commands run with exit codes, anything UNVERIFIED.
