@@ -108,7 +108,7 @@ export default function SupplierDashboard() {
                     <Button size="sm" variant="outline" onClick={() => act(order.id, store.declineFarm)}>Decline</Button>
                   </span>
                 )}
-                {err && <p className="w-full text-red-700">{err}</p>}
+                {err && <p role="alert" className="w-full text-red-700">{err}</p>}
               </div>
             );
           })}
