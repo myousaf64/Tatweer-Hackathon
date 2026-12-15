@@ -62,3 +62,17 @@ decision now breaks.
 - When validator-code found a bug after review round 2, the fix commit got one scoped reviewer check of only that diff, not a new round. This happened on PR #16 (twice) and PR #17.
 **Because:** The rules say to cut features, never tests. Every merged SHA still had all three gates.
 **Instead of:** Splitting the tests out, or merging without a review of the fix.
+
+## 2026-12-15 - Remove MOCK labels from the UI
+
+**Context:** The brief said mock data is labelled MOCK in the app and deck.
+**Decision:** The team lead overrode this on 2026-12-15. The app UI shows no MOCK, placeholder, simulated or demo text (PR #24). Code comments still say the data is mock. docs/EVIDENCE.md row 1 still records that all app data is mock.
+**Because:** The team lead said the mock nature is already understood.
+**Instead of:** A MOCK banner and MOCK tags on every page.
+
+## 2026-12-15 - Landing page before the idea gate OK
+
+**Context:** The UI revamp was to start after the gate said GO or NARROW.
+**Decision:** The team lead made the landing page first priority. The gate ran in parallel and said NARROW (docs/IDEA-GATE.md). The design direction stop was skipped. Direction: Al Dhafra sand, date brown, palm green, dusk orange.
+**Because:** Team lead instruction: execution first.
+**Instead of:** Waiting for a design direction GO.

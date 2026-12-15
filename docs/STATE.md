@@ -3,8 +3,8 @@
 Updated: 2026-12-15 by orchestrator. Max 30 lines.
 
 ## Phase
-Phase 0: ship the core. Due 15 Dec 23:59 UAE (source: team lead brief, 2026-12-15).
-Status: core flow merged and live. Waiting for 2+ real user tests (issue #4). STOP until results arrive.
+Phase 1-2: idea gate done, landing page shipped. Feature freeze 18 Dec 18:00 UAE.
+Status: core flow, landing page (#25) and MOCK removal (#24) merged. Idea gate: NARROW (docs/IDEA-GATE.md).
 
 ## Live
 - Demo: https://myousaf64.github.io/Tatweer-Hackathon/ (MOCK data)
@@ -16,7 +16,7 @@ Status: core flow merged and live. Waiting for 2+ real user tests (issue #4). ST
 - CI on PRs (lint, test, build). MOCK banner on every page.
 
 ## Next
-- docs/TEST-SCRIPT.md with 2+ real people. Paste results (no names).
+- Team lead reports #4-#8 done. Results are not in docs/EVIDENCE.md yet: paste them (no names).
 - Phase 1 idea gate after results. Then CI/CD (dev branch, rulesets) after your GO.
 - Queued after the gate: UI revamp + landing page.
 
