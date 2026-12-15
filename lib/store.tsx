@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BUYERS, PRODUCTS, Verification, supplierById } from "./data";
@@ -17,15 +17,25 @@ const now = () => new Date().toLocaleString();
 
 function useStoreState() {
   const [state, setState] = useState<State>(O.seed);
+  // Mutators read ref.current, so two calls in one tick both apply.
+  const ref = useRef(state);
 
   useEffect(() => {
-    const raw = localStorage.getItem(KEY);
     // Load saved state after mount so server and client first render match.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (raw) setState(JSON.parse(raw));
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
+      if (Array.isArray(s?.orders) && s.capacity && s.orders.every((o: O.Order) => o.farms)) {
+        ref.current = s;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setState(s);
+      } else localStorage.removeItem(KEY);
+    } catch {
+      localStorage.removeItem(KEY);
+    }
   }, []);
 
   const save = (next: State) => {
+    ref.current = next;
     setState(next);
     localStorage.setItem(KEY, JSON.stringify(next));
   };
@@ -36,27 +46,29 @@ function useStoreState() {
     return r;
   };
 
-  const declineFarm = (id: string, supplierId: string) => apply(O.declineFarm(state, id, supplierId, now())).error;
+  const declineFarm = (id: string, supplierId: string) => apply(O.declineFarm(ref.current, id, supplierId, now())).error;
 
   return {
     ...state,
     offers: (product: string) => O.offers(state, product),
     createOrder(buyerId: string, product: string, qty: number): { id?: string; error?: string } {
-      const { id, error } = apply(O.placeOrder(state, buyerId, product, qty, now()));
+      const { id, error } = apply(O.placeOrder(ref.current, buyerId, product, qty, now()));
       return error ? { error } : { id };
     },
-    acceptFarm: (id: string, supplierId: string) => apply(O.acceptFarm(state, id, supplierId, now())).error,
+    acceptFarm: (id: string, supplierId: string) => apply(O.acceptFarm(ref.current, id, supplierId, now())).error,
     declineFarm,
     failSupplier: declineFarm, // alias, removed in I2b
-    confirmOrder: (id: string) => apply(O.confirmOrder(state, id, now())).error,
-    cancelOrder: (id: string) => apply(O.cancelOrder(state, id, now())).error,
-    advance: (id: string) => apply(O.advance(state, id, now())).error,
+    confirmOrder: (id: string) => apply(O.confirmOrder(ref.current, id, now())).error,
+    cancelOrder: (id: string) => apply(O.cancelOrder(ref.current, id, now())).error,
+    advance: (id: string) => apply(O.advance(ref.current, id, now())).error,
     setCapacity(productId: string, value: number) {
-      save({ ...state, capacity: { ...state.capacity, [productId]: Math.max(0, value) } });
+      const s = ref.current;
+      save({ ...s, capacity: { ...s.capacity, [productId]: Math.max(0, value) } });
     },
     reset() {
       localStorage.removeItem(KEY);
-      setState(O.seed());
+      ref.current = O.seed();
+      setState(ref.current);
     },
   };
 }
