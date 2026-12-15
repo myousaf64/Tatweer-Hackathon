@@ -120,8 +120,8 @@ export function AllocationTable({ allocations, unit, failed = [], farms }: {
             <TableCell className="text-right">{a.qty} {unit}</TableCell>
             <TableCell className="text-right">{Math.round(a.qty * a.price * 100) / 100}</TableCell>
             <TableCell>
-              <div className="h-2 rounded bg-stone-200">
-                <div className="h-2 rounded bg-amber-500" style={{ width: `${(a.qty / total) * 100}%` }} />
+              <div className="h-2 rounded-full bg-muted">
+                <div className="h-2 rounded-full bg-primary" style={{ width: `${(a.qty / total) * 100}%` }} />
               </div>
             </TableCell>
             {farms && <TableCell>{farms[a.supplierId]}</TableCell>}
