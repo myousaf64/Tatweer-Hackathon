@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BUYERS, PRODUCTS } from "@/lib/data";
 import { allocate, orderTotal, suggestPrice } from "@/lib/engine";
-import { AllocationTable, MockTag, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
+import { AllocationTable, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
 
 const field = "h-8 w-full rounded-lg border bg-white px-2 text-sm";
 
@@ -85,7 +85,7 @@ export default function BuyerDashboard() {
               </p>
             )}
             <div className="rounded bg-amber-50 p-2">
-              <div className="font-medium">Pricing suggestion (simulated): AED {price.price} / {unit}</div>
+              <div className="font-medium">Pricing suggestion: AED {price.price} / {unit}</div>
               <div className="text-muted-foreground">
                 Demand / supply {price.ratio}, factor x{price.factor}. {price.reason}.
               </div>
@@ -116,7 +116,7 @@ export default function BuyerDashboard() {
                   <TableCell>
                     <Link className="font-medium text-amber-700 hover:underline" href={`/order?id=${o.id}`}>{o.id}</Link>
                   </TableCell>
-                  <TableCell>{buyerName(o.buyerId)} <MockTag /></TableCell>
+                  <TableCell>{buyerName(o.buyerId)}</TableCell>
                   <TableCell>{o.product}</TableCell>
                   <TableCell className="text-right">{o.qty} {o.unit}</TableCell>
                   <TableCell className="text-right">{o.allocations.length}</TableCell>
@@ -128,7 +128,7 @@ export default function BuyerDashboard() {
               ))}
             </TableBody>
           </Table>
-          <Button variant="ghost" size="sm" className="mt-3" onClick={store.reset}>Reset demo data</Button>
+          <Button variant="ghost" size="sm" className="mt-3" onClick={store.reset}>Reset data</Button>
         </CardContent>
       </Card>
     </div>

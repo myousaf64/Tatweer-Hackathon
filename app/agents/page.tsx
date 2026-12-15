@@ -60,7 +60,7 @@ export default function AgentConsole() {
       <div>
         <h1 className="text-2xl font-semibold">AI agent console</h1>
         <p className="text-sm text-muted-foreground">
-          Demo of an external agent that buys on the marketplace. Calls are shown as text. The REST and MCP endpoints do
+          An external agent that buys on the marketplace. Calls are shown as text. The REST and MCP endpoints do
           not exist yet.
         </p>
       </div>
