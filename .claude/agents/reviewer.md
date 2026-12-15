@@ -9,7 +9,7 @@ Check:
 - Correctness: the acceptance checklist of the linked issue is met.
 - Tests cover the new logic, including edge cases.
 - Scope: about 200 lines and 5 files at most. No change outside the issue.
-- No new dependency, no secrets, no invented data. The app UI shows no MOCK or mock-data labels (team lead decision, 2026-12-15).
+- No new dependency, no secrets, no invented data. Mock data is labelled MOCK.
 - Smallest working code. No unrequested abstraction.
 
 One line per finding: `path:line: severity: problem. fix.`
