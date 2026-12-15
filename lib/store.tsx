@@ -92,7 +92,7 @@ const VERIFY_STYLE: Record<Verification, string> = {
   unverified: "bg-stone-200 text-stone-700",
 };
 
-// Mock label. No real ADAFSA check happens.
+// ADAFSA verification badge. No real ADAFSA check happens.
 export function VerifyBadge({ v }: { v: Verification }) {
   return <Badge className={VERIFY_STYLE[v]}>ADAFSA {v}</Badge>;
 }

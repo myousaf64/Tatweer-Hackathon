@@ -128,7 +128,7 @@ export default function BuyerDashboard() {
               ))}
             </TableBody>
           </Table>
-          <Button variant="ghost" size="sm" className="mt-3" onClick={store.reset}>Reset demo data</Button>
+          <Button variant="ghost" size="sm" className="mt-3" onClick={store.reset}>Reset data</Button>
         </CardContent>
       </Card>
     </div>
