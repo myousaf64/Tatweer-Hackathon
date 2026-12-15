@@ -16,5 +16,6 @@ Each issue must have:
 - The folder it owns, so parallel agents do not collide.
 - Dependencies on other issues.
 
+Never invent users, quotes, partners, prices or impact numbers in issue text.
 Read docs/STATE.md and the code before you plan. Reuse functions in lib/engine.ts and lib/store.tsx.
 Report in max 10 lines plus the issue bodies.

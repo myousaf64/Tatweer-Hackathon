@@ -17,5 +17,6 @@ Rules:
 - Max about 200 lines and 5 files. If the issue needs more, stop and report.
 - No new dependency. No paid service.
 - Mock data shows the word MOCK in the UI.
+- Never invent users, quotes, partners, prices or impact numbers.
 - Stay inside the folder the issue owns.
 Report in max 10 lines: branch, PR URL, head SHA, commands run with exit codes, anything UNVERIFIED.

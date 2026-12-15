@@ -19,4 +19,4 @@ For the PR head SHA the orchestrator gives you:
    - The browser console shows no errors.
 4. Stop the app you started.
 
-Report in max 10 lines: SHA, PASS or FAIL, one line for each case, and anything UNVERIFIED.
+Report in max 10 lines. Line 1: `<SHA> PASS` or `<SHA> FAIL`. Then one line per case (group passing cases on one line if needed), then UNVERIFIED items.
