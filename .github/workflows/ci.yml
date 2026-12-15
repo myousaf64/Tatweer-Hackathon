@@ -15,6 +15,7 @@ jobs:
       - run: |
           git clone --depth 1 --branch "$GITHUB_HEAD_REF" "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" .
           test "$(git rev-parse HEAD)" = "$HEAD_SHA" || { echo "Branch moved past $HEAD_SHA"; exit 1; }
+          git remote set-url origin "https://github.com/$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
