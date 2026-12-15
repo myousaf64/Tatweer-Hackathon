@@ -45,7 +45,7 @@ export default function OrderPage() {
 
       <ol className="grid grid-cols-4 gap-2 text-center text-xs sm:text-sm">
         {STATUSES.map((s, i) => (
-          <li key={s} className={`rounded p-2 ${i <= step ? "bg-amber-500 text-white" : "bg-stone-200 text-stone-600"}`}>{s}</li>
+          <li key={s} className={`rounded p-2 ${i <= step ? "bg-primary text-primary-foreground" : "bg-stone-200 text-stone-600"}`}>{s}</li>
         ))}
       </ol>
 

@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <header className="border-b bg-white">
             <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
               <Link href="/" className="mr-auto font-semibold">
-                <span className="text-amber-600">Dhafra</span> Connect
+                <span className="text-primary">Dhafra</span> Connect
               </Link>
               {NAV.map(([href, label]) => (
                 <Link key={href} href={href} className="text-sm text-muted-foreground hover:text-foreground">
