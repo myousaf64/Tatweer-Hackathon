@@ -43,8 +43,9 @@ export default function AgentConsole() {
     } else {
       lines.push({ kind: "think", text: `Avg AED ${avg} is within budget. Place order.` });
       lines.push({ kind: "call", text: `POST /api/v1/orders {"product":"${product}","qty":${qty}}` });
-      id = store.createOrder(BUYERS[2].id, product, qty);
-      lines.push({ kind: "result", text: `Order ${id} placed.` });
+      const r = store.createOrder(BUYERS[2].id, product, qty);
+      id = r.id ?? null;
+      lines.push({ kind: "result", text: r.error ?? `Order ${id} placed.` });
     }
     setLog(lines);
     setOrderId(id);

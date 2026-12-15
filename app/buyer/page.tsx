@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BUYERS, PRODUCTS } from "@/lib/data";
 import { allocate, orderTotal, suggestPrice } from "@/lib/engine";
-import { AllocationTable, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
+import { AllocationTable, MockTag, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
 
 const field = "h-8 w-full rounded-lg border bg-white px-2 text-sm";
 
@@ -19,7 +19,10 @@ export default function BuyerDashboard() {
   const router = useRouter();
   const [buyerId, setBuyerId] = useState(BUYERS[0].id);
   const [product, setProduct] = useState("Khalas dates");
-  const [qty, setQty] = useState(10);
+  // Keep the raw text so a lone "-" or "" stays in the field. NaN counts as 0.
+  const [qtyText, setQtyText] = useState("10");
+  const qty = Number(qtyText) || 0;
+  const [error, setError] = useState("");
 
   const offers = store.offers(product);
   const unit = PRODUCTS.find((p) => p.name === product)!.unit;
@@ -53,11 +56,17 @@ export default function BuyerDashboard() {
             </label>
             <label className="block space-y-1">
               <span>Quantity per week ({unit})</span>
-              <Input type="number" min={0.1} step={0.1} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
+              <Input type="number" min={0.1} step={0.1} value={qtyText} onChange={(e) => setQtyText(e.target.value)} />
             </label>
-            <Button disabled={!valid} onClick={() => router.push(`/order?id=${store.createOrder(buyerId, product, qty)}`)}>
+            {!valid && <p role="alert" className="text-red-700">Quantity must be more than 0.</p>}
+            <Button disabled={!valid} onClick={() => {
+              const r = store.createOrder(buyerId, product, qty);
+              setError(r.error ?? "");
+              if (r.id) router.push(`/order?id=${r.id}`);
+            }}>
               Place order
             </Button>
+            {error && <p role="alert" className="text-red-700">{error}</p>}
           </CardContent>
         </Card>
 
@@ -107,12 +116,13 @@ export default function BuyerDashboard() {
                   <TableCell>
                     <Link className="font-medium text-amber-700 hover:underline" href={`/order?id=${o.id}`}>{o.id}</Link>
                   </TableCell>
-                  <TableCell>{buyerName(o.buyerId)}</TableCell>
+                  <TableCell>{buyerName(o.buyerId)} <MockTag /></TableCell>
                   <TableCell>{o.product}</TableCell>
                   <TableCell className="text-right">{o.qty} {o.unit}</TableCell>
                   <TableCell className="text-right">{o.allocations.length}</TableCell>
                   <TableCell>
-                    <Badge variant={o.shortfall > 0 ? "destructive" : "secondary"}>{o.shortfall > 0 ? "Short" : o.status}</Badge>
+                    <Badge variant={o.status === "Cancelled" ? "outline" : "secondary"}>{o.status}</Badge>{" "}
+                    {o.status === "Placed" && o.shortfall > 0 && <Badge variant="destructive">Short</Badge>}
                   </TableCell>
                 </TableRow>
               ))}
