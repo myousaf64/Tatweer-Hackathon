@@ -27,7 +27,7 @@ Silal already aggregates 850+ Abu Dhabi farms behind one seller. Focus on Al Dha
 - Khalifa Fund e-Empower (2020, with noon): online sales for local SMEs, mostly consumer. Current status UNVERIFIED.
 - Mazraati (NRTC, 2026): traceability and grading. No order split found.
 - Right Farm (UAE): wholesaler [s].
-- Sary / SILQ (KSA): general B2B wholesale [s]. Nabt (KSA): produce trading layer [s].
+- Sary / SILQ (KSA): general B2B wholesale [s]. Nabt (KSA): produce trading layer, UNVERIFIED (LinkedIn profile only, no source page).
 
 ## Interview scripts (past behaviour only)
 Buyers: 1) Walk me through your last fresh produce order. 2) How many produce suppliers last month? 3) Last time an order came short or late, what did you do? 4) What did that cost you? 5) Did you buy direct from a UAE farm last year? Why or why not?
