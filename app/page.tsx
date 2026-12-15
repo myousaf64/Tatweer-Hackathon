@@ -1,38 +1,50 @@
 import Link from "next/link";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight, Code } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { Flow, Steps } from "@/components/landing/flow";
 
-const ROLES = [
-  ["/buyer", "I am a buyer", "Create purchase orders. Demand splits across local suppliers automatically."],
-  ["/supplier", "I am a supplier", "List products, set weekly capacity, see incoming orders and output forecasts."],
-  ["/agents", "I am an AI agent", "Watch an autonomous agent discover, quote and buy on the marketplace."],
-];
+const REPO = "https://github.com/myousaf64/Tatweer-Hackathon";
+
+const Demo = () => (
+  <Link href="/buyer" className={buttonVariants({ size: "lg", className: "h-11 px-4 text-base" })}>
+    Try the demo <ArrowRight aria-hidden />
+  </Link>
+);
 
 export default function Home() {
   return (
-    <div className="space-y-8">
-      <section className="space-y-3 py-6">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Local supply from Al Dhafra, at enterprise scale.
-        </h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Dhafra Connect links farms, SMEs and micro-businesses with large buyers. One order is fulfilled by many small
-          suppliers. If a supplier fails, the order is reallocated.
-        </p>
-        <Link href="/marketplace" className="inline-block text-sm font-medium text-amber-700 hover:underline">
-          Browse the marketplace
-        </Link>
+    <div className="-mx-4 -my-6 space-y-16 bg-background px-4 py-10 text-foreground sm:space-y-24">
+      <section className="grid items-center gap-8 md:grid-cols-2">
+        <div className="space-y-5">
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">One order. Many Al Dhafra farms.</h1>
+          <p className="max-w-xl text-lg text-muted-foreground">
+            Dhafra Connect splits a buyer&apos;s order across local farms and moves a share to a backup farm when one drops out.
+          </p>
+          <Demo />
+        </div>
+        <Flow />
       </section>
-      <section className="grid gap-4 sm:grid-cols-3">
-        {ROLES.map(([href, title, text]) => (
-          <Link key={href} href={href}>
-            <Card className="h-full transition hover:ring-amber-500">
-              <CardHeader>
-                <CardTitle>{title}</CardTitle>
-                <CardDescription>{text}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
+
+      <section className="max-w-2xl space-y-2 border-l-4 border-dusk pl-4">
+        <h2 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">The problem</h2>
+        <p className="text-2xl font-medium text-balance">
+          Small farms cannot fill a large order alone. Buyers cannot manage a dozen small suppliers.
+        </p>
+      </section>
+
+      <section className="space-y-6">
+        <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
+        <Steps />
+      </section>
+
+      <section className="flex flex-col items-start gap-4 rounded-2xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <p className="text-xl font-medium">See the full flow.</p>
+        <div className="flex flex-wrap items-center gap-4">
+          <Demo />
+          <a href={REPO} className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
+            <Code aria-hidden className="size-4" /> Code on GitHub
+          </a>
+        </div>
       </section>
     </div>
   );
