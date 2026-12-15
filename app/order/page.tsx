@@ -1,17 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supplierById } from "@/lib/data";
 import { orderTotal, suggestPrice } from "@/lib/engine";
-import { AllocationTable, STATUSES, buyerName, useStore } from "@/lib/store";
+import { AllocationTable, MockTag, STATUSES, buyerName, canConfirm, useStore } from "@/lib/store";
 
 export default function OrderPage() {
   const id = useSearchParams().get("id") ?? "";
   const store = useStore();
   const order = store.orders.find((o) => o.id === id);
+  const [error, setError] = useState("");
+  // Show the error a store call returns, or clear it.
+  const run = (e?: string) => setError(e ?? "");
 
   if (!order) {
     return (
@@ -22,7 +26,8 @@ export default function OrderPage() {
   }
 
   const step = STATUSES.indexOf(order.status as (typeof STATUSES)[number]);
-  const done = order.status === "Delivered";
+  const done = order.status === "Delivered" || order.status === "Cancelled";
+  const placed = order.status === "Placed";
   const free = store.offers(order.product).filter((o) => !order.failed.includes(o.supplier.id));
   const supply = free.reduce((s, o) => s + o.available, 0) + order.qty - order.shortfall;
   const avg = order.allocations.length ? orderTotal(order.allocations) / (order.qty - order.shortfall) : 0;
@@ -32,7 +37,7 @@ export default function OrderPage() {
     <div className="space-y-6">
       <div>
         <Link href="/buyer" className="text-sm text-muted-foreground hover:underline">Buyer dashboard</Link>
-        <h1 className="text-2xl font-semibold">{order.id} - {order.product}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">{order.id} - {order.product} <MockTag /></h1>
         <p className="text-sm text-muted-foreground">
           {buyerName(order.buyerId)} - {order.qty} {order.unit} per week - AED {orderTotal(order.allocations)}
         </p>
@@ -48,24 +53,34 @@ export default function OrderPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Allocation</CardTitle>
-            <CardDescription>Simulate a supplier failure to see automatic reallocation.</CardDescription>
+            <CardDescription>Decline a pending farm to see automatic reallocation. Farms accept on the supplier page.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            <AllocationTable allocations={order.allocations} unit={order.unit} failed={order.failed} />
+            <AllocationTable allocations={order.allocations} unit={order.unit} failed={order.failed} farms={order.farms} />
             {order.shortfall > 0 && (
               <p className="rounded bg-red-50 p-2 text-red-700">
                 Shortage: {order.shortfall} {order.unit} not covered. No free capacity left.
               </p>
             )}
             <div className="flex flex-wrap gap-2">
-              {order.allocations.map((a) => (
-                <Button key={a.supplierId} size="sm" variant="destructive" disabled={done}
-                  onClick={() => store.failSupplier(order.id, a.supplierId)}>
-                  Fail {supplierById(a.supplierId).name.split(" - ")[0]}
+              {placed && order.allocations.filter((a) => order.farms[a.supplierId] === "Pending").map((a) => (
+                <Button key={a.supplierId} size="sm" variant="destructive"
+                  onClick={() => run(store.declineFarm(order.id, a.supplierId))}>
+                  Decline {supplierById(a.supplierId).name.split(" - ")[0]}
                 </Button>
               ))}
-              <Button size="sm" disabled={done} onClick={() => store.advance(order.id)}>Advance status</Button>
+              {placed && (
+                <>
+                  <Button size="sm" disabled={!canConfirm(order)} onClick={() => run(store.confirmOrder(order.id))}>
+                    {order.shortfall > 0 ? `Confirm partial (${order.qty - order.shortfall} ${order.unit})` : "Confirm order"}
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => run(store.cancelOrder(order.id))}>Cancel order</Button>
+                </>
+              )}
+              <Button size="sm" disabled={done} onClick={() => run(store.advance(order.id))}>Advance status</Button>
             </div>
+            {order.status === "Cancelled" && <p className="rounded bg-stone-100 p-2">Cancelled. This order holds no capacity.</p>}
+            {error && <p className="text-red-700">{error}</p>}
           </CardContent>
         </Card>
 

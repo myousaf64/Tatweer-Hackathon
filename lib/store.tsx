@@ -57,7 +57,6 @@ function useStoreState() {
     },
     acceptFarm: (id: string, supplierId: string) => apply(O.acceptFarm(ref.current, id, supplierId, now())).error,
     declineFarm,
-    failSupplier: declineFarm, // alias, removed in I2b
     confirmOrder: (id: string) => apply(O.confirmOrder(ref.current, id, now())).error,
     cancelOrder: (id: string) => apply(O.cancelOrder(ref.current, id, now())).error,
     advance: (id: string) => apply(O.advance(ref.current, id, now())).error,

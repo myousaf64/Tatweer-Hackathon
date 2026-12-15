@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BUYERS, PRODUCTS } from "@/lib/data";
 import { allocate, orderTotal, suggestPrice } from "@/lib/engine";
-import { AllocationTable, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
+import { AllocationTable, MockTag, PRODUCT_NAMES, buyerName, useStore } from "@/lib/store";
 
 const field = "h-8 w-full rounded-lg border bg-white px-2 text-sm";
 
@@ -20,6 +20,7 @@ export default function BuyerDashboard() {
   const [buyerId, setBuyerId] = useState(BUYERS[0].id);
   const [product, setProduct] = useState("Khalas dates");
   const [qty, setQty] = useState(10);
+  const [error, setError] = useState("");
 
   const offers = store.offers(product);
   const unit = PRODUCTS.find((p) => p.name === product)!.unit;
@@ -55,12 +56,15 @@ export default function BuyerDashboard() {
               <span>Quantity per week ({unit})</span>
               <Input type="number" min={0.1} step={0.1} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
             </label>
+            {!valid && <p className="text-red-700">Quantity must be more than 0.</p>}
             <Button disabled={!valid} onClick={() => {
               const r = store.createOrder(buyerId, product, qty);
+              setError(r.error ?? "");
               if (r.id) router.push(`/order?id=${r.id}`);
             }}>
               Place order
             </Button>
+            {error && <p className="text-red-700">{error}</p>}
           </CardContent>
         </Card>
 
@@ -110,12 +114,13 @@ export default function BuyerDashboard() {
                   <TableCell>
                     <Link className="font-medium text-amber-700 hover:underline" href={`/order?id=${o.id}`}>{o.id}</Link>
                   </TableCell>
-                  <TableCell>{buyerName(o.buyerId)}</TableCell>
+                  <TableCell>{buyerName(o.buyerId)} <MockTag /></TableCell>
                   <TableCell>{o.product}</TableCell>
                   <TableCell className="text-right">{o.qty} {o.unit}</TableCell>
                   <TableCell className="text-right">{o.allocations.length}</TableCell>
                   <TableCell>
-                    <Badge variant={o.shortfall > 0 ? "destructive" : "secondary"}>{o.shortfall > 0 ? "Short" : o.status}</Badge>
+                    {o.status === "Cancelled" ? <Badge variant="outline">Cancelled</Badge>
+                      : <Badge variant={o.shortfall > 0 ? "destructive" : "secondary"}>{o.shortfall > 0 ? "Short" : o.status}</Badge>}
                   </TableCell>
                 </TableRow>
               ))}
