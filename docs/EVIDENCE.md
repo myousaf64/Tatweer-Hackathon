@@ -6,4 +6,4 @@ Remove names before commit.
 
 | # | Claim | Source | Date | Status |
 |---|---|---|---|---|
-| 1 | All supplier, buyer, price and capacity data in the app is mock data. | lib/data.ts | 2026-12-15 | VERIFIED (MOCK) |
+| 1 | MOCK: all supplier, buyer, price and capacity data in the app is mock data. | lib/data.ts | 2026-12-15 | VERIFIED |
