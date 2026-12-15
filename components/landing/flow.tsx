@@ -67,7 +67,6 @@ export function Flow() {
         </Button>
       </div>
       <p aria-live="polite" className="text-xs text-muted-foreground">
-        MOCK seed data.{" "}
         {dropped && backup ? `Farm B dropped out. ${r.moved} kg moved to ${short(FARMS.find((f) => f.id === backup.supplierId)!.name)}.` : "Split by the real allocation engine."}
       </p>
     </div>
