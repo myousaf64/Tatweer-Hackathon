@@ -19,11 +19,11 @@ Read this consent line aloud. Continue only on a clear yes.
 
 | # | Read this to the person | Success looks like |
 |---|---|---|
-| 1 | "You buy dates for a cafe. Order 10 kg of Khalas dates per week." | Order placed. They see it split across several farms. |
+| 1 | "You buy dates for a hotel. Order 10 kg of Khalas dates per week." | Order placed. They see it split across several farms. |
 | 2 | "How many farms will supply your order, and what is the total price?" | They read the farm count and the AED total correctly. |
 | 3 | "Now you are Farm A. Accept your share of that order." | Farm A shows Accepted. |
-| 4 | "Now you are Farm B. You cannot deliver this week. Say no." | Farm B shows Declined. A backup farm gets its share. |
-| 5 | "Make the other farms accept, then go back as the buyer and confirm the order." | Order status shows Confirmed. |
+| 4 | "Now you are Farm B. You cannot deliver this week. Decline your share." | Farm B shows Declined. A backup farm gets its share. |
+| 5 | "Every farm that is still Pending on your order must accept. The order page lists them. Then go back as the buyer and confirm the order." | Order status shows Confirmed. |
 | 6 | "Try to place the exact same order again." | They see the duplicate message and understand it. |
 
 ## After the tasks (1 min)
@@ -31,7 +31,7 @@ Read this consent line aloud. Continue only on a clear yes.
 Ask exactly these, and write the answers word for word:
 1. "What was the most confusing moment?"
 2. "When did you last buy local produce for work? How did you order it?" (past behaviour, not opinions)
-3. "What would stop you from using something like this?"
+3. "What stopped you the last time you tried a new supplier or ordering tool?"
 
 ## Result template (one per person, no names)
 
