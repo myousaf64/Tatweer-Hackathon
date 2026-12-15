@@ -66,7 +66,7 @@ decision now breaks.
 ## 2026-12-15 - Remove MOCK labels from the UI
 
 **Context:** The brief said mock data is labelled MOCK in the app and deck.
-**Decision:** The team lead overrode this on 2026-12-15. The app pages show no MOCK, placeholder, simulated or demo text (PR #24). The landing diagram text "MOCK seed data." from #25 is removed in #28. Code comments still say the data is mock. docs/EVIDENCE.md row 1 still records that all app data is mock.
+**Decision:** The team lead overrode this on 2026-12-15. The app pages show no MOCK, placeholder, simulated or demo text (PR #24). The landing diagram text "MOCK seed data." from #25 is removed when #28 merges. Code comments still say the data is mock. docs/EVIDENCE.md row 1 still records that all app data is mock.
 **Because:** The team lead said the mock nature is already understood.
 **Instead of:** A MOCK banner and MOCK tags on every page.
 
