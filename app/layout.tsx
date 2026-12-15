@@ -32,6 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-stone-50">
         <StoreProvider>
+          <div className="bg-amber-100 px-4 py-1 text-center text-xs font-medium text-amber-900">
+            MOCK DATA - demo only. No real farms, buyers or ADAFSA checks.
+          </div>
           <header className="border-b bg-white">
             <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
               <Link href="/" className="mr-auto font-semibold">

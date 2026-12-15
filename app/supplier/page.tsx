@@ -6,16 +6,20 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PRODUCTS, SUPPLIERS } from "@/lib/data";
 import { forecast } from "@/lib/engine";
-import { VerifyBadge, buyerName, useStore } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { MockTag, VerifyBadge, buyerName, isOpen, useStore } from "@/lib/store";
 
 export default function SupplierDashboard() {
   const store = useStore();
   const [sid, setSid] = useState(SUPPLIERS[0].id);
+  const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const supplier = SUPPLIERS.find((s) => s.id === sid)!;
   const products = PRODUCTS.filter((p) => p.supplierId === sid);
-  const incoming = store.orders.flatMap((o) =>
-    o.allocations.filter((a) => a.supplierId === sid).map((a) => ({ order: o, a })),
-  );
+  const incoming = store.orders.filter((o) => sid in o.farms)
+    .map((o) => ({ order: o, a: o.allocations.find((a) => a.supplierId === sid) }));
+  const act = (orderId: string, fn: typeof store.acceptFarm) =>
+    setErrors((e) => ({ ...e, [orderId + sid]: fn(orderId, sid) }));
 
   return (
     <div className="space-y-6">
@@ -35,8 +39,8 @@ export default function SupplierDashboard() {
       <div className="grid gap-4 lg:grid-cols-2">
         {products.map((p) => {
           const next = forecast(p.history);
-          const committed = incoming.filter((x) => x.a.productId === p.id && x.order.status !== "Delivered")
-            .reduce((s, x) => s + x.a.qty, 0);
+          const committed = incoming.filter((x) => x.a?.productId === p.id && isOpen(x.order))
+            .reduce((s, x) => s + (x.a?.qty ?? 0), 0);
           const cap = store.capacity[p.id];
           const bars = [...p.history, next];
           const max = Math.max(...bars, cap);
@@ -87,14 +91,27 @@ export default function SupplierDashboard() {
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           {incoming.length === 0 && <p className="text-muted-foreground">No orders allocated to this supplier.</p>}
-          {incoming.map(({ order, a }) => (
-            <div key={order.id + a.productId} className="flex flex-wrap justify-between gap-2 border-b pb-2">
-              <Link href={`/order?id=${order.id}`} className="font-medium text-amber-700 hover:underline">{order.id}</Link>
-              <span>{buyerName(order.buyerId)}</span>
-              <span>{a.qty} {order.unit} - AED {Math.round(a.qty * a.price * 100) / 100}</span>
-              <span className="text-muted-foreground">{order.status}</span>
-            </div>
-          ))}
+          {incoming.map(({ order, a }) => {
+            const farm = order.farms[sid];
+            const err = errors[order.id + sid];
+            return (
+              <div key={order.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                <Link href={`/order?id=${order.id}`} className="font-medium text-amber-700 hover:underline">{order.id}</Link>
+                <MockTag />
+                <span>{buyerName(order.buyerId)}</span>
+                <span>{a ? `${a.qty} ${order.unit} - AED ${Math.round(a.qty * a.price * 100) / 100}` : `0 ${order.unit}`}</span>
+                <span className="text-muted-foreground">{order.status}</span>
+                <Badge variant="outline">{farm}</Badge>
+                {farm === "Pending" && order.status === "Placed" && (
+                  <span className="flex gap-2">
+                    <Button size="sm" onClick={() => act(order.id, store.acceptFarm)}>Accept</Button>
+                    <Button size="sm" variant="outline" onClick={() => act(order.id, store.declineFarm)}>Decline</Button>
+                  </span>
+                )}
+                {err && <p className="w-full text-red-700">{err}</p>}
+              </div>
+            );
+          })}
         </CardContent>
       </Card>
     </div>
