@@ -157,3 +157,21 @@ test("seed has two Placed orders with Pending farms", () => {
   ]);
   for (const o of s.orders) assert.ok(Object.values(o.farms).every((f) => f === "Pending"));
 });
+
+test("decline: a kept farm whose qty grows goes Pending; input state is not changed", () => {
+  const p = place(empty(), "Khalas dates", 8);
+  const id = p.id;
+  const qty = (s: State, sid: string) => order(s, id).allocations.find((a) => a.supplierId === sid)?.qty;
+  assert.deepEqual([qty(p.state, "s2"), qty(p.state, "s3"), qty(p.state, "s1")], [6, 1, 1]);
+  const s = acceptFarm(acceptFarm(p.state, id, "s1", "t").state, id, "s3", "t").state;
+  const snap = structuredClone(s);
+  const r = declineFarm(s, id, "s2", "t");
+  assert.equal(r.error, undefined);
+  assert.deepEqual(s, snap);
+  const o = order(r.state, id);
+  assert.equal(qty(r.state, "s1"), 3);
+  assert.equal(o.farms.s1, "Pending");
+  assert.equal(qty(r.state, "s3"), 1);
+  assert.equal(o.farms.s3, "Accepted");
+  assert.equal(sum(r.state, id), 8);
+});

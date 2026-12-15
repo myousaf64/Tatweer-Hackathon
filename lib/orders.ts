@@ -93,7 +93,8 @@ export function declineFarm(state: State, orderId: string, supplierId: string, a
     if (err) return err;
     // offers() counts this order's kept allocations as used, so no farm goes over capacity.
     const pool = offers(state, o.product).filter((x) => !o.failed.includes(x.supplier.id));
-    const r = reallocate(o.allocations, o.shortfall, supplierId, pool);
+    // Copy: reallocate() changes kept allocation objects in place.
+    const r = reallocate(o.allocations.map((a) => ({ ...a })), o.shortfall, supplierId, pool);
     const farms: Record<string, FarmStatus> = { ...o.farms, [supplierId]: "Declined" };
     for (const a of r.allocations) {
       const old = o.allocations.find((x) => x.supplierId === a.supplierId);
