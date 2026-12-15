@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supplierById } from "@/lib/data";
 import { orderTotal, suggestPrice } from "@/lib/engine";
-import { AllocationTable, MockTag, STATUSES, buyerName, canConfirm, useStore } from "@/lib/store";
+import { AllocationTable, STATUSES, buyerName, canConfirm, useStore } from "@/lib/store";
 
 export default function OrderPage() {
   const id = useSearchParams().get("id") ?? "";
@@ -37,7 +37,7 @@ export default function OrderPage() {
     <div className="space-y-6">
       <div>
         <Link href="/buyer" className="text-sm text-muted-foreground hover:underline">Buyer dashboard</Link>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">{order.id} - {order.product} <MockTag /></h1>
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">{order.id} - {order.product}</h1>
         <p className="text-sm text-muted-foreground">
           {buyerName(order.buyerId)} - {order.qty} {order.unit} per week - AED {orderTotal(order.allocations)}
         </p>
@@ -87,7 +87,7 @@ export default function OrderPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Pricing (simulated)</CardTitle>
+              <CardTitle>Pricing</CardTitle>
             </CardHeader>
             <CardContent className="space-y-1 text-sm">
               <div>Current avg: AED {Math.round(avg * 100) / 100} / {order.unit}</div>

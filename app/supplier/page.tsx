@@ -8,7 +8,7 @@ import { PRODUCTS, SUPPLIERS } from "@/lib/data";
 import { forecast } from "@/lib/engine";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MockTag, VerifyBadge, buyerName, isOpen, useStore } from "@/lib/store";
+import { VerifyBadge, buyerName, isOpen, useStore } from "@/lib/store";
 
 export default function SupplierDashboard() {
   const store = useStore();
@@ -68,7 +68,7 @@ export default function SupplierDashboard() {
                     onChange={(e) => store.setCapacity(p.id, Number(e.target.value))} />
                 </label>
                 <div>
-                  <div className="mb-1 text-xs text-muted-foreground">Output: last 8 weeks, then forecast (simulated)</div>
+                  <div className="mb-1 text-xs text-muted-foreground">Output: last 8 weeks, then forecast</div>
                   <div className="flex h-24 items-end gap-1">
                     {bars.map((v, i) => (
                       <div key={i} title={`${v} ${p.unit}`}
@@ -108,7 +108,6 @@ export default function SupplierDashboard() {
             return (
               <div key={order.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
                 <Link href={`/order?id=${order.id}`} className="font-medium text-amber-700 hover:underline">{order.id}</Link>
-                <MockTag />
                 <span>{buyerName(order.buyerId)}</span>
                 <span>{a ? `${a.qty} ${order.unit} - AED ${Math.round(a.qty * a.price * 100) / 100}` : `0 ${order.unit}`}</span>
                 <span className="text-muted-foreground">{order.status}</span>

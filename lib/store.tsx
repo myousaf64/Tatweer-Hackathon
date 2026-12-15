@@ -94,12 +94,7 @@ const VERIFY_STYLE: Record<Verification, string> = {
 
 // Mock label. No real ADAFSA check happens.
 export function VerifyBadge({ v }: { v: Verification }) {
-  return <Badge className={VERIFY_STYLE[v]}>ADAFSA {v} (mock)</Badge>;
-}
-
-// Label for mock data.
-export function MockTag() {
-  return <Badge className="bg-stone-200 text-stone-700">MOCK</Badge>;
+  return <Badge className={VERIFY_STYLE[v]}>ADAFSA {v}</Badge>;
 }
 
 // Allocation split as a table with a share bar per supplier.

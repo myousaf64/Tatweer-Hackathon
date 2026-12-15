@@ -53,9 +53,9 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const BUYERS: Buyer[] = [
-  { id: "b1", name: "Buyer 1 - Hotel group (placeholder)", sector: "Hospitality" },
-  { id: "b2", name: "Buyer 2 - Retail chain (placeholder)", sector: "Retail" },
-  { id: "b3", name: "Buyer 3 - Catering firm (placeholder)", sector: "Industrial catering" },
+  { id: "b1", name: "Buyer 1 - Hotel group", sector: "Hospitality" },
+  { id: "b2", name: "Buyer 2 - Retail chain", sector: "Retail" },
+  { id: "b3", name: "Buyer 3 - Catering firm", sector: "Industrial catering" },
 ];
 
 export const supplierById = (id: string) => SUPPLIERS.find((s) => s.id === id)!;
