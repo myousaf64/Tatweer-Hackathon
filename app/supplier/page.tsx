@@ -18,8 +18,11 @@ export default function SupplierDashboard() {
   const products = PRODUCTS.filter((p) => p.supplierId === sid);
   const incoming = store.orders.filter((o) => sid in o.farms)
     .map((o) => ({ order: o, a: o.allocations.find((a) => a.supplierId === sid) }));
-  const act = (orderId: string, fn: typeof store.acceptFarm) =>
-    setErrors((e) => ({ ...e, [orderId + sid]: fn(orderId, sid) }));
+  const act = (orderId: string, fn: typeof store.acceptFarm) => {
+    // Call fn outside the updater. StrictMode runs updaters twice.
+    const err = fn(orderId, sid);
+    setErrors((e) => ({ ...e, [orderId + sid]: err }));
+  };
 
   return (
     <div className="space-y-6">
