@@ -55,7 +55,10 @@ export default function BuyerDashboard() {
               <span>Quantity per week ({unit})</span>
               <Input type="number" min={0.1} step={0.1} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
             </label>
-            <Button disabled={!valid} onClick={() => router.push(`/order?id=${store.createOrder(buyerId, product, qty)}`)}>
+            <Button disabled={!valid} onClick={() => {
+              const r = store.createOrder(buyerId, product, qty);
+              if (r.id) router.push(`/order?id=${r.id}`);
+            }}>
               Place order
             </Button>
           </CardContent>
