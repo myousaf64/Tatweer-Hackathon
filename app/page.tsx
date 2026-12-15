@@ -38,7 +38,7 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col items-start gap-4 rounded-2xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <p className="text-xl font-medium">See the full flow in two minutes.</p>
+        <p className="text-xl font-medium">See the full flow.</p>
         <div className="flex flex-wrap items-center gap-4">
           <Demo />
           <a href={REPO} className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">

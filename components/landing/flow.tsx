@@ -12,6 +12,7 @@ function useInView<T extends HTMLElement>(once = false) {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setOn((v) => (once && v) || e.isIntersecting), { threshold: 0.2 });
+    el.classList.add("js-reveal");
     io.observe(el);
     return () => io.disconnect();
   }, [once]);
@@ -61,11 +62,8 @@ export function Flow() {
         <text x={18} y={Y0 + 13} fontSize={11} fill="var(--primary-foreground)">{DEMAND} kg Khalas</text>
       </svg>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" onClick={() => setDropped(true)} disabled={dropped}>
-          <Unplug aria-hidden /> Farm B drops out
-        </Button>
-        <Button variant="ghost" onClick={() => setDropped(false)} disabled={!dropped}>
-          <RotateCcw aria-hidden /> Reset
+        <Button variant="outline" aria-pressed={dropped} onClick={() => setDropped((v) => !v)}>
+          {dropped ? <RotateCcw aria-hidden /> : <Unplug aria-hidden />} {dropped ? "Reset" : "Farm B drops out"}
         </Button>
       </div>
       <p aria-live="polite" className="text-xs text-muted-foreground">

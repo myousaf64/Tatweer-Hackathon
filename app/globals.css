@@ -138,11 +138,12 @@
 .stream { stroke-dasharray: 1; animation: draw 500ms ease-out both; }
 .flow { stroke-dasharray: 0.03 0.05; animation: flow 1.2s linear infinite; }
 .landing:not([data-on]) .flow { animation-play-state: paused; }
-.step { opacity: 0; transform: translateY(0.5rem); transition: opacity 200ms ease-out, transform 200ms ease-out; }
-.steps-line { transform: scaleX(0); transform-origin: left; transition: transform 250ms ease-out; }
-[data-on] .step { opacity: 1; transform: none; }
-[data-on] .steps-line { transform: none; }
+.step { transition: opacity 200ms ease-out, transform 200ms ease-out; }
+.steps-line { transform-origin: left; transition: transform 250ms ease-out; }
+/* Hidden start state only after JS adds .js-reveal, so steps show without JS. */
+.js-reveal:not([data-on]) .step { opacity: 0; transform: translateY(0.5rem); }
+.js-reveal:not([data-on]) .steps-line { transform: scaleX(0); }
 @media (prefers-reduced-motion: reduce) {
   .landing *, .steps * { animation: none !important; transition: none !important; }
-  .step, .steps-line { opacity: 1; transform: none; }
+  .js-reveal .step, .js-reveal .steps-line { opacity: 1; transform: none; }
 }
